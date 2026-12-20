@@ -22,7 +22,7 @@ Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS v3, next-intl v3 (ç
 | Ne | Nerede |
 |---|---|
 | Kod | GitHub `Atytmr07/ttaskiran` (**public** repo, yani herkes görebilir), branch `main` |
-| Hosting | **Vercel**, GitHub'a bağlı. `main`'e her push otomatik production deploy olur. PR'lar Vercel preview linki alır |
+| Hosting | **Vercel**, deploy'lar **GitHub Actions** ile yapılır (`.github/workflows/vercel-deploy.yml`, repo sahibinin Vercel token'ıyla). `main`'e her push/merge otomatik production deploy olur. Her PR için preview deploy yapılır ve link PR'a yorum olarak yazılır. Vercel'in kendi Git deploy'u `vercel.json` ile kapalı (Hobby plan, sahibi dışındaki commit yazarlarını engelliyor) |
 | Domain | ttaskiran.com |
 | İletişim bilgileri | `lib/site.ts` |
 
@@ -69,6 +69,7 @@ public/logo.png, og.png
 - İletişim formu sunucuya bir şey göndermez, `mailto:` linki oluşturur. Gerçek form gönderimi (Resend, SMTP vb.) istenirse bir backend ve gizli anahtar gerekir. Bunu repo sahibiyle konuş.
 - Test altyapısı yok. Değişiklikleri `npm run build`, `npm run lint` ve tarayıcıda (her iki dilde, mobil ve masaüstünde) elle kontrol ederek doğrula.
 - Ortam değişkeni gerekmiyor (`.env.local`'de sadece Vercel CLI'ın oluşturduğu lokal bir token var).
+- `.github/workflows/vercel-deploy.yml` ve `vercel.json` deploy altyapısıdır: değiştirme, silme.
 
 ## 7. Çalışma akışı (ÖNEMLİ)
 
@@ -77,9 +78,9 @@ Siteyi yöneten kişi (GitHub: `TTmarketing07`) ve onun Claude Code'u, değişik
 Her değişiklik isteğinde izlenecek akış:
 1. **Anla:** İsteği netleştir. Belirsizse kısa sorular sor.
 2. **Uygula:** `main`'den yeni bir branch aç ve değişikliği yap. `main`'e doğrudan commit atma.
-3. **Kontrol et:** `npm run build` ve `npm run lint` çalıştır. Diff'i gözden geçir ve iki dilin de güncellendiğinden emin ol. Branch'i push et ve PR aç. Vercel PR'a bir **preview linki** ekler. Mümkünse değişikliği bu linkte iki dilde, mobilde ve masaüstünde kontrol et.
+3. **Kontrol et:** `npm run build` ve `npm run lint` çalıştır. Diff'i gözden geçir ve iki dilin de güncellendiğinden emin ol. Branch'i push et ve PR aç. GitHub Actions ("Vercel Deploy" check'i) birkaç dakika içinde PR'a **"Önizleme (preview) hazır"** yorumuyla bir link ekler. Check başarısız olursa build hatasıdır, loglara bak ve düzelt. Mümkünse değişikliği bu linkte iki dilde, mobilde ve masaüstünde kontrol et.
 4. **Raporla ve sor:** Kullanıcıya sade bir dille ne değiştiğini ve kontrolde ne gördüğünü söyle. Preview linkini ver ve **"Canlıya alalım mı?"** diye sor.
-5. **Canlıya al (sadece açık onaydan sonra):** PR'ı `main`'e merge et (squash). Vercel otomatik deploy eder. Deploy'un başarılı olduğunu doğrula ve bildir. Merge'ü araçlarınla yapamıyorsan kullanıcıya PR sayfasındaki "Merge pull request" butonunu tarif et.
+5. **Canlıya al (sadece açık onaydan sonra):** PR'ı `main`'e merge et (squash). `main`'deki "Vercel Deploy" GitHub Actions çalışması canlıya deploy eder. Bu çalışmanın başarılı bittiğini doğrula (`gh run list --branch main --limit 1`) ve bildir. Merge'ü araçlarınla yapamıyorsan kullanıcıya PR sayfasındaki "Merge pull request" butonunu tarif et.
 6. **Sorun çıkarsa:** Revert PR'ı aç, onay alıp merge et.
 
 Onay olmadan asla merge etme.
