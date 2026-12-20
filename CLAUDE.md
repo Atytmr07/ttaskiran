@@ -72,15 +72,17 @@ public/logo.png, og.png
 
 ## 7. Çalışma akışı (ÖNEMLİ)
 
-- **Katkıda bulunan** (site güncellemelerini isteyen kişi + onun Claude Code'u): değişiklikleri yapar ve PR açar. Deploy yetkisi yoktur.
-- **Repo sahibi** (`Atytmr07`): PR'ları inceler ve merge eder. Merge ile Vercel otomatik yayına alır. Vercel ve domain hesaplarını yönetir.
+Siteyi yöneten kişi (GitHub: `TTmarketing07`) ve onun Claude Code'u, değişiklikleri baştan sona kendisi yapar ve kişinin onayıyla canlıya alır. Repo sahibi (`Atytmr07`) Vercel ve domain hesaplarının sahibidir.
 
-Adımlar:
-1. Her iş için `main`'den yeni bir branch aç. **`main`'e asla doğrudan push etme**, çünkü `main` = canlı site.
-2. Değişikliği yap, `npm run build` ile derlendiğini doğrula, branch'i push et.
-3. Pull request aç. Açıklamaya sade bir dille şunları yaz: ne değişti, neden değişti, nasıl test edildi, hangi sayfaya bakılmalı.
-4. Vercel PR'a bir **preview linki** ekler (PR'daki Vercel yorumu veya check'i). Değişikliği orada iki dilde kontrol et.
-5. Repo sahibi merge edince site birkaç dakika içinde canlıya çıkar.
+Her değişiklik isteğinde izlenecek akış:
+1. **Anla:** İsteği netleştir. Belirsizse kısa sorular sor.
+2. **Uygula:** `main`'den yeni bir branch aç ve değişikliği yap. `main`'e doğrudan commit atma.
+3. **Kontrol et:** `npm run build` ve `npm run lint` çalıştır. Diff'i gözden geçir ve iki dilin de güncellendiğinden emin ol. Branch'i push et ve PR aç. Vercel PR'a bir **preview linki** ekler. Mümkünse değişikliği bu linkte iki dilde, mobilde ve masaüstünde kontrol et.
+4. **Raporla ve sor:** Kullanıcıya sade bir dille ne değiştiğini ve kontrolde ne gördüğünü söyle. Preview linkini ver ve **"Canlıya alalım mı?"** diye sor.
+5. **Canlıya al (sadece açık onaydan sonra):** PR'ı `main`'e merge et (squash). Vercel otomatik deploy eder. Deploy'un başarılı olduğunu doğrula ve bildir. Merge'ü araçlarınla yapamıyorsan kullanıcıya PR sayfasındaki "Merge pull request" butonunu tarif et.
+6. **Sorun çıkarsa:** Revert PR'ı aç, onay alıp merge et.
+
+Onay olmadan asla merge etme.
 
 ## 8. Geliştirme
 
@@ -96,6 +98,6 @@ npm run lint
 - Kullanıcıyla Türkçe konuş. Kullanıcı teknik olmayabilir: isteğini netleştir, ne yapacağını sade bir dille anlat, işin sonunda PR linkini ve preview linkini ver.
 - Her metin değişikliğini iki dilde yap. İngilizce çeviri doğal ve profesyonel olsun.
 - Firma bilgilerini (telefon, adres, proje adları, referanslar, rakamlar) uydurma. Sadece kullanıcının verdiği bilgiyi kullan.
-- `main`'e push etme, deploy yapma. Repo public olduğu için gizli bilgi commit'leme.
+- Bölüm 7'deki akışa uy: branch → kontrol → PR + preview → "Canlıya alalım mı?" → onaydan sonra merge. Repo public olduğu için gizli bilgi commit'leme.
 - Commit mesajları kısa ve açıklayıcı olsun (ör. `Update hero copy (tr/en)`, `Add Lara villa project`).
 - Projeyle ilgili kalıcı bir bilgi değişirse bu dosyayı aynı PR'da güncelle.
