@@ -45,3 +45,6 @@ next-env.d.ts
 /public/konut/
 /public/villa/
 /public/cropped-WhatsApp-Image-2025-07-27-at-20.44.04_01aee1a1-1.jpg
+
+.vercel
+.env*
