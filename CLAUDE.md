@@ -2,7 +2,7 @@
 
 Bu dosya, projede çalışan herkes ve AI asistanları (Claude Code) içindir. Claude Code bu dosyayı her oturumda otomatik okur. Projeyle ilgili kalıcı bir bilgi değişirse **bu dosyayı da güncelle**.
 
-Son güncelleme: 2026-12-20
+Son güncelleme: 2026-12-21
 
 ---
 
@@ -23,7 +23,7 @@ Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS v3, next-intl v3 (ç
 |---|---|
 | Kod | GitHub `Atytmr07/ttaskiran` (**public** repo, yani herkes görebilir), branch `main` |
 | Hosting | **Vercel**, deploy'lar **GitHub Actions** ile yapılır (`.github/workflows/vercel-deploy.yml`, repo sahibinin Vercel token'ıyla). `main`'e her push/merge otomatik production deploy olur. Her PR için preview deploy yapılır ve link PR'a yorum olarak yazılır. Vercel'in kendi Git deploy'u `vercel.json` ile kapalı (Hobby plan, sahibi dışındaki commit yazarlarını engelliyor) |
-| Domain | ttaskiran.com |
+| Domain | ttaskiran.com → otomatik olarak **www.ttaskiran.com**'a yönlenir (asıl adres www). Kodda site adresi tek yerde: `lib/site.ts` → `SITE_URL`. Vercel'de ana domain değişirse bunu da güncelle |
 | İletişim bilgileri | `lib/site.ts` |
 
 Repo public olduğu için içine asla şifre, API anahtarı veya kişisel veri koyma.
@@ -32,7 +32,7 @@ Repo public olduğu için içine asla şifre, API anahtarı veya kişisel veri k
 
 ```
 app/
-  [locale]/layout.tsx          Kök layout, metadata/SEO (SITE_URL burada)
+  [locale]/layout.tsx          Kök layout, metadata/SEO (site adresi: lib/site.ts → SITE_URL)
   [locale]/page.tsx            Anasayfa (bölümleri components/'tan dizer)
   [locale]/projeler/[category]/page.tsx   Kategori + proje galerisi
   [locale]/iletisim/page.tsx   İletişim sayfası
@@ -41,7 +41,7 @@ components/                    Anasayfa bölümleri: Hero, ServiceCategories, Tr
                                GalleryGrid, BeforeAfterShowcase, Capabilities, CraftsmanshipProcess,
                                Philosophy, ClientLogos, FAQ, ContactCTA, ContactForm, Footer, Navbar...
 messages/tr.json, en.json      TÜM görünen metinler (her iki dosyada da aynı anahtarlar olmalı)
-lib/site.ts                    Çevrilmeyen gerçek firma bilgileri: telefon, WhatsApp, e-posta, adres, sosyal medya, kategori listesi
+lib/site.ts                    Site adresi (SITE_URL) ve çevrilmeyen gerçek firma bilgileri: telefon, WhatsApp, e-posta, adres, sosyal medya, kategori listesi
 lib/projects.json              Proje listesi + görsel yolları ve boyutları (script ile üretilir)
 i18n/                          next-intl routing (diller, yerelleştirilmiş URL'ler), navigation, request
 middleware.ts                  Dil yönlendirmesi

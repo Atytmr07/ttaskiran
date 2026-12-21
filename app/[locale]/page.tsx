@@ -14,9 +14,8 @@ import FAQ from '@/components/FAQ';
 import ContactCTA from '@/components/ContactCTA';
 import Footer from '@/components/Footer';
 import SectionProgress from '@/components/SectionProgress';
-import { ADDRESS_LINE, PHONE_DISPLAY, EMAIL, SOCIAL } from '@/lib/site';
+import { ADDRESS_LINE, PHONE_DISPLAY, EMAIL, SOCIAL, SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://ttaskiran.com';
 
 export default async function HomePage({
   params: { locale },

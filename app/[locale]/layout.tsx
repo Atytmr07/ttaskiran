@@ -12,6 +12,7 @@ import ViewportFrame from '@/components/ViewportFrame';
 import SideRail from '@/components/SideRail';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import GrainOverlay from '@/components/GrainOverlay';
+import { SITE_URL } from '@/lib/site';
 import '../globals.css';
 
 const archivo = Archivo({
@@ -28,7 +29,6 @@ const inter = Inter({
   display: 'swap',
 });
 
-const SITE_URL = 'https://ttaskiran.com';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

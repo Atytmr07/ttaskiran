@@ -17,9 +17,9 @@ import {
   MAPS_EMBED,
   whatsappLink,
   SOCIAL,
+  SITE_URL,
 } from '@/lib/site';
 
-const SITE_URL = 'https://ttaskiran.com';
 const LOCALIZED_PATH: Record<string, string> = { tr: '/iletisim', en: '/contact' };
 
 export function generateStaticParams() {
