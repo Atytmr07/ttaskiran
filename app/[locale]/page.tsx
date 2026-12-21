@@ -9,7 +9,6 @@ import Capabilities from '@/components/Capabilities';
 import CraftsmanshipProcess from '@/components/CraftsmanshipProcess';
 import BeforeAfterShowcase from '@/components/BeforeAfterShowcase';
 import Philosophy from '@/components/Philosophy';
-import ClientLogos from '@/components/ClientLogos';
 import FAQ from '@/components/FAQ';
 import ContactCTA from '@/components/ContactCTA';
 import Footer from '@/components/Footer';
@@ -107,7 +106,7 @@ export default async function HomePage({
         <CraftsmanshipProcess />
         <BeforeAfterShowcase />
         <Philosophy />
-        <ClientLogos />
+        {/* İş ortakları (ClientLogos) bölümü gerçek logolar gelene kadar gizli */}
         <FAQ />
         <ContactCTA />
       </main>
