@@ -36,7 +36,7 @@ export default function ContactCTA() {
       <Watermark className="-top-6 pl-2 lg:pl-12">{t('watermark')}</Watermark>
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-20">
-        <SectionHeading index="09" eyebrow={t('eyebrow')} title={t('title')} />
+        <SectionHeading index="08" eyebrow={t('eyebrow')} title={t('title')} />
         <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-ivory/[0.87]">
           {t('intro')}
         </p>

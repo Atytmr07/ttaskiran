@@ -25,7 +25,7 @@ export default function FAQ() {
       </Watermark>
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-20">
-        <SectionHeading index="08" eyebrow={t('eyebrow')} title={t('title')} />
+        <SectionHeading index="07" eyebrow={t('eyebrow')} title={t('title')} />
 
         <div className="mx-auto mt-12 max-w-3xl">
           {items.map((item, i) => {

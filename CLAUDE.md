@@ -40,6 +40,8 @@ app/
 components/                    Anasayfa bölümleri: Hero, ServiceCategories, TrustMetrics, FeaturedProjects,
                                GalleryGrid, BeforeAfterShowcase, Capabilities, CraftsmanshipProcess,
                                Philosophy, ClientLogos, FAQ, ContactCTA, ContactForm, Footer, Navbar...
+                               (ClientLogos şu an anasayfada GİZLİ: gerçek logolar gelince page.tsx'e geri ekle,
+                               FAQ/ContactCTA bölüm numaralarını da birer artır)
 messages/tr.json, en.json      TÜM görünen metinler (her iki dosyada da aynı anahtarlar olmalı)
 lib/site.ts                    Site adresi (SITE_URL) ve çevrilmeyen gerçek firma bilgileri: telefon, WhatsApp, e-posta, adres, sosyal medya, kategori listesi
 lib/projects.json              Proje listesi + görsel yolları ve boyutları (script ile üretilir)
