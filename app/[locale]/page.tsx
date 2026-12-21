@@ -48,7 +48,9 @@ export default async function HomePage({
     '@context': 'https://schema.org',
     '@type': ['GeneralContractor', 'LocalBusiness'],
     '@id': `${SITE_URL}/#organization`,
-    name: 'TT Design — T Taşkıran',
+    name: 'TT Design',
+    legalName: 'T. Taşkıran Ltd. Şti.',
+    alternateName: ['T Taşkıran', 'T. Taşkıran Ltd. Şti.'],
     description: tCon('intro'),
     url: `${SITE_URL}/${locale}`,
     telephone: PHONE_DISPLAY,
@@ -89,11 +91,28 @@ export default async function HomePage({
     fullAddress: ADDRESS_LINE,
   };
 
+  // WebSite structured data: tells Google the site's name ("TT Design") so it
+  // can be shown as the site name in search results.
+  const websiteLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: 'TT Design',
+    alternateName: ['T Taşkıran', 'T. Taşkıran Ltd. Şti.'],
+    url: `${SITE_URL}/`,
+    inLanguage: locale,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
       />
       <Navbar />
       <SectionProgress sections={sections} />
