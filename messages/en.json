@@ -72,14 +72,10 @@
   "TrustMetrics": {
     "watermark": "TRUST",
     "eyebrow": "TRUST, BUILT OVER YEARS",
-    "title": "Trust, in numbers",
-    "yearsLabel": "YEARS IN THE INDUSTRY",
-    "yearsValue": 12,
-    "stats": [
-      { "value": "120+", "label": "Completed Projects" },
-      { "value": "85,000+", "label": "m² Renovated" }
-    ],
-    "note": "Trust earned across hotel, villa, business-center and residential projects in and around Antalya."
+    "title": "Trust built on experience",
+    "yearsLabel": "YEARS OF HANDS-ON EXPERIENCE",
+    "yearsValue": 20,
+    "note": "We entered the industry in 2004. Today we carry the same care and craftsmanship forward under T. Taşkıran."
   },
   "Services": {
     "watermark": "SERVICES",

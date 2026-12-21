@@ -72,14 +72,10 @@
   "TrustMetrics": {
     "watermark": "GÜVEN",
     "eyebrow": "YILLAR İÇİNDE GÜVEN",
-    "title": "Rakamlarla güven",
-    "yearsLabel": "YILDIR SEKTÖRDE",
-    "yearsValue": 12,
-    "stats": [
-      { "value": "120+", "label": "Tamamlanan Proje" },
-      { "value": "85.000+", "label": "m² Yenilenen Alan" }
-    ],
-    "note": "Antalya ve çevresinde otel, villa, iş merkezi ve konut projeleriyle kazanılmış güven."
+    "title": "Tecrübeyle gelen güven",
+    "yearsLabel": "YILLIK SAHA TECRÜBESİ",
+    "yearsValue": 20,
+    "note": "Sektöre 2004'te adım attık. Bugün aynı özeni, aynı ustalıkla T. Taşkıran çatısı altında sürdürüyoruz."
   },
   "Services": {
     "watermark": "HİZMET",
