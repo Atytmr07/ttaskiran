@@ -29,6 +29,7 @@ export default async function HomePage({
   const tCon = await getTranslations('Contact');
   const tCap = await getTranslations('Capabilities');
   const tFeat = await getTranslations('Featured');
+  const tBA = await getTranslations('BeforeAfter');
 
   const sections = [
     { id: 'anasayfa', label: tNav('home') },
@@ -36,7 +37,7 @@ export default async function HomePage({
     { id: 'projeler', label: tFeat('eyebrow') },
     { id: 'kapsam', label: tCap('watermark') },
     { id: 'surec', label: tProc('watermark') },
-    { id: 'referans', label: 'Letven' },
+    { id: 'referans', label: tBA('caption.project') },
     { id: 'hakkimizda', label: tNav('about') },
     { id: 'sss', label: tFaq('watermark') },
     { id: 'iletisim', label: tNav('contact') },
