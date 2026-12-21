@@ -17,9 +17,9 @@ import {
   galleryImagesFor,
   isCategoryKey,
   whatsappLink,
+  SITE_URL,
 } from '@/lib/site';
 
-const SITE_URL = 'https://ttaskiran.com';
 const seg = (locale: string) => (locale === 'en' ? 'projects' : 'projeler');
 
 export function generateStaticParams() {

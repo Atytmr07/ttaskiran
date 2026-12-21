@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { CATEGORY_KEYS } from '@/lib/site';
+import { CATEGORY_KEYS, SITE_URL } from '@/lib/site';
 
-const SITE = 'https://ttaskiran.com';
 
 // One entry per localized page, each with its tr/en alternates (hreflang).
 function entry(
@@ -10,11 +9,11 @@ function entry(
   priority: number,
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'],
 ): MetadataRoute.Sitemap {
-  const languages = { tr: `${SITE}${trPath}`, en: `${SITE}${enPath}` };
+  const languages = { tr: `${SITE_URL}${trPath}`, en: `${SITE_URL}${enPath}` };
   const lastModified = new Date();
   return [
-    { url: `${SITE}${trPath}`, lastModified, changeFrequency, priority, alternates: { languages } },
-    { url: `${SITE}${enPath}`, lastModified, changeFrequency, priority: Math.max(0.1, priority - 0.1), alternates: { languages } },
+    { url: `${SITE_URL}${trPath}`, lastModified, changeFrequency, priority, alternates: { languages } },
+    { url: `${SITE_URL}${enPath}`, lastModified, changeFrequency, priority: Math.max(0.1, priority - 0.1), alternates: { languages } },
   ];
 }
 

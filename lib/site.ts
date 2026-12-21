@@ -1,6 +1,11 @@
 // Single source of truth for non-translatable, real business data.
 // Translatable copy lives in messages/{tr,en}.json.
 
+// Canonical public address of the site. The domain serves from www
+// (ttaskiran.com redirects to www.ttaskiran.com), so canonical URLs,
+// sitemap and Open Graph links must use the www host.
+export const SITE_URL = 'https://www.ttaskiran.com';
+
 export const WHATSAPP_NUMBER = '905303844482'; // E.164 without '+'
 export const PHONE_DISPLAY = '+90 530 384 44 82';
 export const PHONE_HREF = 'tel:+905303844482';
