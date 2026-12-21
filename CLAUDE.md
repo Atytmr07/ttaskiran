@@ -67,6 +67,7 @@ public/logo.png, og.png
 
 ## 6. Önemli notlar
 
+- **SEO / Google:** Anasayfada (`app/[locale]/page.tsx`) iki yapılandırılmış veri (JSON-LD) bloğu var: firma bilgisi (`GeneralContractor`/`LocalBusiness`) ve site adı (`WebSite`, ad: "TT Design", diğer adlar: "T Taşkıran", "T. Taşkıran Ltd. Şti."). Google'da marka adıyla bulunmak için bunlar korunmalı. Google Search Console ve Google İşletme Profili site dışındadır, repo sahibi/kullanıcı yönetir.
 - Vercel Image Optimization bilinçli olarak **kapalı** (`next.config.mjs` → `unoptimized: true`). Bunun sebebi Vercel maliyeti. Fotoğrafları büyük boyutta ekleme, önceden sıkıştır.
 - İletişim formu sunucuya bir şey göndermez, `mailto:` linki oluşturur. Gerçek form gönderimi (Resend, SMTP vb.) istenirse bir backend ve gizli anahtar gerekir. Bunu repo sahibiyle konuş.
 - Test altyapısı yok. Değişiklikleri `npm run build`, `npm run lint` ve tarayıcıda (her iki dilde, mobil ve masaüstünde) elle kontrol ederek doğrula.
