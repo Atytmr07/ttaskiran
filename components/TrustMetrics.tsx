@@ -15,7 +15,6 @@ export default function TrustMetrics() {
   const t = useTranslations('TrustMetrics');
   const reduce = useReducedMotion();
   const target = t.raw('yearsValue') as number;
-  const stats = t.raw('stats') as { value: string; label: string }[];
 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -71,32 +70,16 @@ export default function TrustMetrics() {
               }`}
               style={{ fontSize: 'clamp(7rem, 20vw, 17rem)' }}
             >
-              {count}
+              {count}+
             </span>
             <span className="mb-6 max-w-[7rem] font-body text-xs font-semibold uppercase tracking-widest2 text-muted/70">
               {t('yearsLabel')}
             </span>
           </motion.div>
 
-          {/* Supporting stats */}
-          <motion.div
-            variants={fadeUp}
-            className="grid max-w-xl gap-px overflow-hidden sm:grid-cols-2"
-          >
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="bg-graphite py-5 pr-6 sm:border-l sm:border-frame sm:pl-8 sm:first:border-l-0"
-              >
-                <div className="font-display text-4xl font-extrabold tracking-tight text-ivory lg:text-5xl">
-                  {s.value}
-                </div>
-                <div className="mt-2 font-body text-sm text-muted/70">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-            <p className="mt-2 max-w-md font-body text-sm leading-relaxed text-muted/60 sm:col-span-2">
+          {/* Supporting note */}
+          <motion.div variants={fadeUp} className="max-w-xl">
+            <p className="font-body text-lg leading-relaxed text-muted lg:text-xl">
               {t('note')}
             </p>
           </motion.div>
