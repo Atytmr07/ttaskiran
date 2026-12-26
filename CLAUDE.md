@@ -52,6 +52,7 @@ scripts/gen-placeholders.mjs   SVG yer tutucular
 public/projects/<slug>/NN.jpg  Sitede kullanılan, web için sıkıştırılmış proje fotoğrafları
 public/images/                 Kategori SVG'leri, galeri, önce/sonra görselleri
 public/logo.png, og.png
+public/apple-touch-icon.png    Telefon ana ekranı kısayolunun simgesi (180×180 kare, sadece yuvarlak TT işareti)
 ```
 
 ## 5. Sık yapılan değişiklikler
