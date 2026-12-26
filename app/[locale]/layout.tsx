@@ -97,8 +97,11 @@ export async function generateMetadata({
     icons: {
       icon: [{ url: '/logo.png', type: 'image/png' }],
       shortcut: '/logo.png',
-      apple: [{ url: '/logo.png', type: 'image/png' }],
+      // Telefon ana ekranı kısayolu: kare olmalı, yatay logo.png burada eziliyor
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
+    // Ana ekran kısayolunun adı (capable: false → normal tarayıcıda açılır)
+    appleWebApp: { title: 'TT Design', capable: false },
     robots: { index: true, follow: true },
   };
 }
