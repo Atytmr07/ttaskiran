@@ -2,7 +2,7 @@
 
 Bu dosya, projede çalışan herkes ve AI asistanları (Claude Code) içindir. Claude Code bu dosyayı her oturumda otomatik okur. Projeyle ilgili kalıcı bir bilgi değişirse **bu dosyayı da güncelle**.
 
-Son güncelleme: 2026-12-21
+Son güncelleme: 2026-12-26
 
 ---
 
@@ -41,7 +41,7 @@ components/                    Anasayfa bölümleri: Hero, ServiceCategories, Tr
                                GalleryGrid, BeforeAfterShowcase, Capabilities, CraftsmanshipProcess,
                                Philosophy, ClientLogos, FAQ, ContactCTA, ContactForm, Footer, Navbar...
                                (ClientLogos şu an anasayfada GİZLİ: gerçek logolar gelince page.tsx'e geri ekle,
-                               FAQ/ContactCTA bölüm numaralarını da birer artır)
+                               FAQ/ContactCTA bölüm numaralarını da birer artır. Ayrıntı: Bölüm 10)
 messages/tr.json, en.json      TÜM görünen metinler (her iki dosyada da aynı anahtarlar olmalı)
 lib/site.ts                    Site adresi (SITE_URL) ve çevrilmeyen gerçek firma bilgileri: telefon, WhatsApp, e-posta, adres, sosyal medya, kategori listesi
 lib/projects.json              Proje listesi + görsel yolları ve boyutları (script ile üretilir)
@@ -70,7 +70,7 @@ public/logo.png, og.png
 - **SEO / Google:** Anasayfada (`app/[locale]/page.tsx`) iki yapılandırılmış veri (JSON-LD) bloğu var: firma bilgisi (`GeneralContractor`/`LocalBusiness`) ve site adı (`WebSite`, ad: "TT Design", diğer adlar: "T Taşkıran", "T. Taşkıran Ltd. Şti."). Google'da marka adıyla bulunmak için bunlar korunmalı. Google Search Console ve Google İşletme Profili site dışındadır, repo sahibi/kullanıcı yönetir.
 - Vercel Image Optimization bilinçli olarak **kapalı** (`next.config.mjs` → `unoptimized: true`). Bunun sebebi Vercel maliyeti. Fotoğrafları büyük boyutta ekleme, önceden sıkıştır.
 - İletişim formu sunucuya bir şey göndermez, `mailto:` linki oluşturur. Gerçek form gönderimi (Resend, SMTP vb.) istenirse bir backend ve gizli anahtar gerekir. Bunu repo sahibiyle konuş.
-- Test altyapısı yok. Değişiklikleri `npm run build`, `npm run lint` ve tarayıcıda (her iki dilde, mobil ve masaüstünde) elle kontrol ederek doğrula.
+- Test altyapısı yok. Değişiklikleri `npm run build` ve tarayıcıda (her iki dilde, mobil ve masaüstünde) elle kontrol ederek doğrula. `npm run lint` henüz kurulu değil (ESLint paketi ve ayar dosyası yok, komut kurulum sorusu sorup duruyor). Kurulması ayrı bir PR olarak önerilebilir.
 - Ortam değişkeni gerekmiyor (`.env.local`'de sadece Vercel CLI'ın oluşturduğu lokal bir token var).
 - `.github/workflows/vercel-deploy.yml` ve `vercel.json` deploy altyapısıdır: değiştirme, silme.
 
@@ -105,3 +105,24 @@ npm run lint
 - Bölüm 7'deki akışa uy: branch → kontrol → PR + preview → "Canlıya alalım mı?" → onaydan sonra merge. Repo public olduğu için gizli bilgi commit'leme.
 - Commit mesajları kısa ve açıklayıcı olsun (ör. `Update hero copy (tr/en)`, `Add Lara villa project`).
 - Projeyle ilgili kalıcı bir bilgi değişirse bu dosyayı aynı PR'da güncelle.
+
+## 10. Alınan kararlar ve bekleyen işler
+
+Kullanıcıyla konuşularak verilen kararlar. Kullanıcı açıkça istemedikçe geri alma.
+
+**Kararlar (2026-12):**
+- **Rakamlar:** Anasayfadaki eski "12 yıl / 120+ proje / 85.000+ m²" rakamları gerçeği yansıtmadığı için kaldırıldı. `TrustMetrics` bölümü artık "20+ yıllık saha tecrübesi" gösteriyor (`messages/*.json` → `TrustMetrics`). Kurucu sektöre 2004'te başladı. T. Taşkıran Ltd. Şti. 2022'den beri faaliyette. Metinlerde şirket 2004'te kurulmuş gibi yazma. Proje sayısı, m² gibi rakamları kullanıcı doğrulamadan ekleme.
+- **İş ortakları logoları:** Gerçek logo olmadığı için `ClientLogos` bölümü gizlendi. Gerçek, onaylı logolar gelmeden geri açma.
+- **Site adresi:** Asıl adres `https://www.ttaskiran.com` (`lib/site.ts` → `SITE_URL`).
+- **Google'da marka adı:** JSON-LD'de site adı "TT Design" (Bölüm 6, SEO).
+- **Yan menü etiketi:** St. Regis bölümünün yan menü etiketi çeviriden gelir (`BeforeAfter.caption.project`). Sabit metin yazma.
+
+**Bekleyen işler:**
+- **Adres değişikliği:** Kullanıcı yeni adresi verince şu yerlerin hepsini güncelle:
+  - `lib/site.ts`: `ADDRESS_LINE` ve `MAPS_QUERY`
+  - `app/[locale]/page.tsx`: JSON-LD `address` alanı (sabit yazılı)
+  - `messages/tr.json` ve `messages/en.json`: `address` ve `mapAlt` anahtarları; semt değişirse `Meta.description`
+  - `app/[locale]/layout.tsx`: anahtar kelimeler (semt adı)
+  
+  Ardından kullanıcıya Google İşletme Profili ve Google Search Console kurulumunu adım adım anlat. Profildeki ad, adres ve telefon sitedekiyle birebir aynı olmalı.
+- **E-posta linklerine konu:** Sitedeki `mailto:` linklerine (Footer, ContactCTA, iletişim sayfası) otomatik "ttaskiran.com üzerinden" konusu eklenip eklenmeyeceği kullanıcıya sorulacak. Amaç, siteden gelen mailleri e-posta programında filtreleyebilmek. İletişim formunun konusu zaten sabit: `ContactForm.mailSubject`.
