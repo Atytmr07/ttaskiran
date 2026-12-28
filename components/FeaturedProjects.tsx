@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import NextLink from 'next/link';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { getPathname } from '@/i18n/navigation';
 import { PROJECTS } from '@/lib/site';
 import Watermark from './Watermark';
 import SectionHeading from './SectionHeading';
@@ -9,10 +10,12 @@ import FrameCorners from './FrameCorners';
 import Tilt from './Tilt';
 
 // Real, named projects shown as cards on the home page. Each links into its
-// category gallery (where the full image set is grouped by project).
+// own section of the category gallery (#slug), not the top of the category:
+// otherwise the first project of that category shows up instead.
 export default async function FeaturedProjects() {
   const t = await getTranslations('Featured');
   const tc = await getTranslations('Categories');
+  const locale = await getLocale();
 
   return (
     <section
@@ -29,9 +32,12 @@ export default async function FeaturedProjects() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((p) => (
-            <Link
+            <NextLink
               key={p.slug}
-              href={{ pathname: '/projeler/[category]', params: { category: p.category } }}
+              href={`${getPathname({
+                locale,
+                href: { pathname: '/projeler/[category]', params: { category: p.category } },
+              })}#${p.slug}`}
               className="group block"
               aria-label={p.name}
             >
@@ -67,7 +73,7 @@ export default async function FeaturedProjects() {
                   </span>
                 </div>
               </Tilt>
-            </Link>
+            </NextLink>
           ))}
         </div>
       </div>
