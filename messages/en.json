@@ -13,7 +13,8 @@
     "menuClose": "Close menu",
     "navLabel": "Main navigation",
     "whatsapp": "Message on WhatsApp",
-    "langLabel": "Language switch"
+    "langLabel": "Language switch",
+    "sectionNav": "Section navigation"
   },
   "Whatsapp": {
     "title": "TT Design",
@@ -111,7 +112,7 @@
     "watermark": "PROJECTS",
     "eyebrow": "PROJECTS",
     "title": "Our completed and ongoing work",
-    "intro": "From hotels to business centers, wellness to residences — a selection of projects we've delivered. Open a category to view all the visuals.",
+    "intro": "From hotels to business centers, wellness to residences — a selection of projects we've delivered. Open a project to view all its visuals.",
     "view": "View Project",
     "imagesWord": "images"
   },
@@ -296,5 +297,22 @@
   },
   "SideRail": {
     "brand": "TT DESIGN — RENOVATION STUDIO"
+  },
+  "ProjectNames": {
+    "st-regis": "St. Regis — Suite",
+    "nautilus-220": "Nautilus 220 — Wellness & Spa",
+    "letven-ofis": "Letven Office",
+    "sama-al-manar": "Sama Al Manar",
+    "gebze-senamed": "Gebze Senamed Business Center",
+    "ariel-medical": "Ariel Medical — Congo",
+    "horizon": "Horizon Residence",
+    "konut": "Residential Project",
+    "villa": "Villa Project"
+  },
+  "NotFound": {
+    "title": "We couldn't find that page",
+    "body": "The address may be mistyped, or the page may have been removed. You can continue from the home page or get in touch with us.",
+    "home": "Back to Home",
+    "contact": "Contact"
   }
 }

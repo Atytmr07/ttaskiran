@@ -15,6 +15,7 @@ import Tilt from './Tilt';
 export default async function FeaturedProjects() {
   const t = await getTranslations('Featured');
   const tc = await getTranslations('Categories');
+  const tp = await getTranslations('ProjectNames');
   const locale = await getLocale();
 
   return (
@@ -39,7 +40,7 @@ export default async function FeaturedProjects() {
                 href: { pathname: '/projeler/[category]', params: { category: p.category } },
               })}#${p.slug}`}
               className="group block"
-              aria-label={p.name}
+              aria-label={tp(p.slug)}
             >
               <Tilt
                 max={5}
@@ -47,7 +48,7 @@ export default async function FeaturedProjects() {
               >
                 <Image
                   src={p.cover}
-                  alt={p.name}
+                  alt={tp(p.slug)}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -62,7 +63,7 @@ export default async function FeaturedProjects() {
                 <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-5">
                   <div>
                     <h3 className="font-display text-lg font-bold tracking-tight text-ivory lg:text-xl">
-                      {p.name}
+                      {tp(p.slug)}
                     </h3>
                     <span className="mt-1 block font-body text-xs text-ivory/70">
                       {p.images.length} {t('imagesWord')}

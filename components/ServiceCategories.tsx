@@ -34,8 +34,6 @@ export default function ServiceCategories() {
       startScroll: el.scrollLeft,
       moved: false,
     };
-    el.setPointerCapture?.(e.pointerId);
-    setDragging(true);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -43,7 +41,14 @@ export default function ServiceCategories() {
     const el = scroller.current;
     if (!el) return;
     const dx = e.clientX - drag.current.startX;
-    if (Math.abs(dx) > 4) drag.current.moved = true;
+    if (Math.abs(dx) > 4 && !drag.current.moved) {
+      // Capture only once it is a real drag: capturing on press would steal
+      // the click from the card link.
+      drag.current.moved = true;
+      el.setPointerCapture?.(e.pointerId);
+      setDragging(true);
+    }
+    if (!drag.current.moved) return;
     el.scrollLeft = drag.current.startScroll - dx;
   };
 
@@ -179,24 +184,30 @@ export default function ServiceCategories() {
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight text-ivory lg:text-2xl">
                     {tc(`${key}.name`)}
                   </h3>
-                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">
+                  {/* Collapsed until hover where hover exists; on touch only the "explore" label shows */}
+                  <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:group-focus-within:grid-rows-[1fr] [@media(hover:hover)]:group-hover:grid-rows-[1fr]">
                     <div className="overflow-hidden">
-                      <p className="mt-3 font-body text-sm leading-relaxed text-ivory/[0.87]">
+                      <p className="mt-3 font-body text-sm leading-relaxed text-ivory/[0.87] [@media(hover:none)]:hidden">
                         {tc(`${key}.description`)}
                       </p>
-                      <Link
-                        href={{
-                          pathname: '/projeler/[category]',
-                          params: { category: key },
-                        }}
-                        className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-brass"
-                      >
+                      <span className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-brass [@media(hover:none)]:mt-2">
                         {t('explore')}
                         <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                      </span>
                     </div>
                   </div>
                 </div>
+
+                {/* The whole card is one link: a single tap/click opens it */}
+                <Link
+                  href={{
+                    pathname: '/projeler/[category]',
+                    params: { category: key },
+                  }}
+                  aria-label={tc(`${key}.name`)}
+                  draggable={false}
+                  className="absolute inset-0 z-20"
+                />
               </Tilt>
             </article>
           ))}
