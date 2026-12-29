@@ -21,8 +21,8 @@ export const MAPS_EMBED = `https://maps.google.com/maps?q=${MAPS_QUERY}&z=15&out
 
 export const SOCIAL = {
   instagram: {
-    handle: '@ttaskiranltdsti',
-    url: 'https://www.instagram.com/ttaskiranltdsti/',
+    handle: '@ttdesign.tr',
+    url: 'https://www.instagram.com/ttdesign.tr/',
   },
   facebook: {
     handle: 'TTaskiran.Ltd.Sti',
