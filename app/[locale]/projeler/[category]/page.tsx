@@ -71,6 +71,7 @@ export default async function GalleryPage({
 
   const tc = await getTranslations('Categories');
   const tg = await getTranslations('Gallery');
+  const tp = await getTranslations('ProjectNames');
 
   const name = tc(`${category}.name`);
   const projects = projectsByCategory(category);
@@ -203,7 +204,7 @@ export default async function GalleryPage({
                             {tg('projectLabel')}
                           </span>
                           <h2 className="font-display text-2xl font-bold tracking-tight text-ivory sm:text-3xl">
-                            {p.name}
+                            {tp(p.slug)}
                           </h2>
                         </div>
                       </div>
@@ -211,7 +212,7 @@ export default async function GalleryPage({
                         {p.images.length} {tg('imagesWord')}
                       </span>
                     </header>
-                    <GalleryGrid images={p.images} alt={p.name} labels={galleryLabels} />
+                    <GalleryGrid images={p.images} alt={tp(p.slug)} labels={galleryLabels} />
                   </article>
                 ))}
               </div>

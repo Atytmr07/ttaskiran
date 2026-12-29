@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 export type ProgressSection = { id: string; label: string };
 
@@ -11,6 +12,7 @@ export default function SectionProgress({
 }: {
   sections: ProgressSection[];
 }) {
+  const t = useTranslations('Nav');
   const [active, setActive] = useState(sections[0]?.id);
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function SectionProgress({
 
   return (
     <nav
-      aria-label="Bölüm gezinmesi"
+      aria-label={t('sectionNav')}
       className="fixed right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex"
     >
       {sections.map((s) => {

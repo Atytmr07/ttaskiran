@@ -36,6 +36,7 @@ app/
   [locale]/page.tsx            Anasayfa (bölümleri components/'tan dizer)
   [locale]/projeler/[category]/page.tsx   Kategori + proje galerisi
   [locale]/iletisim/page.tsx   İletişim sayfası
+  [locale]/not-found.tsx       İki dilli 404 sayfası ([...rest] bilinmeyen adresleri buraya yönlendirir)
   sitemap.ts, robots.ts, globals.css
 components/                    Anasayfa bölümleri: Hero, ServiceCategories, TrustMetrics, FeaturedProjects,
                                GalleryGrid, BeforeAfterShowcase, Capabilities, CraftsmanshipProcess,
@@ -62,7 +63,7 @@ public/apple-touch-icon.png    Telefon ana ekranı kısayolunun simgesi (180×18
 - **Yeni proje veya fotoğraf eklemek:** Orijinal büyük fotoğraflar (`public/St Regis/` vb.) git'te yok, `.gitignore` ile dışarıda tutuluyor ve sadece repo sahibinin bilgisayarında duruyor. Bu yüzden:
   - Fotoğrafları web için hazırla (en fazla 1920px genişlik, JPEG, yaklaşık 150–350 KB) ve `public/projects/<slug>/01.jpg, 02.jpg...` şeklinde koy.
   - `lib/projects.json`'a projeyi ekle: `slug, name, category` (`hotel | villa | business | residence`), `cover`, `images[{src, w, h}]`. `w` ve `h` gerçek piksel boyutları olmalı.
-  - Proje isimleri veya açıklamaları çevrilecekse `messages/*.json`'u kontrol et.
+  - Sitede görünen proje adını iki dilde `messages/*.json` → `ProjectNames` altına, projenin `slug`'ı ile ekle (zorunlu, yoksa ad görünmez).
 - **Kategoriler:** Sabit 4 kategori var (`lib/site.ts` → `CATEGORY_KEYS`). Değiştirirsen URL'ler, çeviriler ve sitemap etkilenir.
 - **Yeni sayfa:** `app/[locale]/...` altına ekle, yerelleştirilmiş URL'yi `i18n/routing.ts` → `pathnames`'e ekle, `sitemap.ts`'i güncelle.
 

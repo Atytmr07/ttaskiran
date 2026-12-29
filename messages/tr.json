@@ -13,7 +13,8 @@
     "menuClose": "Menüyü kapat",
     "navLabel": "Ana navigasyon",
     "whatsapp": "WhatsApp'tan Yazın",
-    "langLabel": "Dil seçimi"
+    "langLabel": "Dil seçimi",
+    "sectionNav": "Bölüm gezinmesi"
   },
   "Whatsapp": {
     "title": "TT Design",
@@ -111,7 +112,7 @@
     "watermark": "PROJELER",
     "eyebrow": "PROJELER",
     "title": "Tamamlanan ve süren işlerimiz",
-    "intro": "Otelden iş merkezine, wellness'tan konuta — gerçekleştirdiğimiz projelerden bir seçki. Kategoriye girip tüm görselleri inceleyin.",
+    "intro": "Otelden iş merkezine, wellness'tan konuta — gerçekleştirdiğimiz projelerden bir seçki. Projeye tıklayıp tüm görselleri inceleyin.",
     "view": "Projeyi Gör",
     "imagesWord": "görsel"
   },
@@ -296,5 +297,22 @@
   },
   "SideRail": {
     "brand": "TT DESIGN — RENOVASYON ATÖLYESİ"
+  },
+  "ProjectNames": {
+    "st-regis": "St. Regis — Süit",
+    "nautilus-220": "Nautilus 220 — Wellness & Spa",
+    "letven-ofis": "Letven Ofis",
+    "sama-al-manar": "Sama Al Manar",
+    "gebze-senamed": "Gebze Senamed İş Merkezi",
+    "ariel-medical": "Ariel Medical — Kongo",
+    "horizon": "Horizon Konut",
+    "konut": "Konut Projesi",
+    "villa": "Villa Projesi"
+  },
+  "NotFound": {
+    "title": "Aradığınız sayfa bulunamadı",
+    "body": "Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir. Anasayfadan devam edebilir ya da bize ulaşabilirsiniz.",
+    "home": "Anasayfaya Dön",
+    "contact": "İletişim"
   }
 }
